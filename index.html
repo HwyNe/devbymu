@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>devbymu — Profesyonel Web Tasarım & Şablon Kurulumu</title>
+    
+    <!-- Google Fonts: Inter (body) & Space Grotesk (display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+    <!-- Compile Tailwind CSS v4 via index.css -->
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        scroll-behavior: smooth;
+      }
+      .font-display {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      }
+      .browser-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .custom-card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .custom-card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 20px -8px rgba(99, 102, 241, 0.15);
+      }
+    </style>
+  </head>
+  <body class="text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="h-16 flex items-center justify-between px-6 md:px-12 glass sticky top-0 z-50">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-md">
+          <span class="text-white font-bold font-display">M</span>
+        </div>
+        <span class="text-xl font-bold font-display tracking-tight text-slate-900">
+          dev<span class="text-indigo-600">by</span>mu
+        </span>
+      </div>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#templates" class="hover:text-indigo-600 transition-colors">Şablonlar</a>
+        <a href="#how-it-works" class="hover:text-indigo-600 transition-colors">Nasıl Çalışır?</a>
+        <a href="#packages" class="hover:text-indigo-600 transition-colors">Paketler</a>
+        <a href="#contact" class="hover:text-indigo-600 transition-colors">İletişim</a>
+      </div>
+
+      <!-- Action Button -->
+      <div>
+        <a href="#contact" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full font-semibold text-xs md:text-sm shadow-md hover:bg-indigo-700 transition-all active:scale-95 block">
+          Teklif Al
+        </a>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full max-w-7xl mx-auto px-6 py-12 space-y-24">
+
+      <!-- HERO SECTION -->
+      <section class="flex flex-col items-center text-center justify-center py-8 md:py-16">
+        <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6 animate-fade-in border border-indigo-100">
+          🚀 Hazır Şablonlar & Profesyonel Kurulum
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold font-display text-slate-900 tracking-tight leading-tight max-w-3xl mb-6">
+          Web Siteniz <span class="text-indigo-600">Hızla</span> Yayında
+        </h1>
+        <p class="text-slate-500 max-w-2xl text-sm md:text-base leading-relaxed mb-8">
+          Sektörünüze uygun tasarımı seçin, gerisini bana bırakın. Logonuz, renk tercihleriniz ve içeriklerinizle tamamen size özel şekilde özelleştirip anahtar teslim kurayım. Kurulum benden! (Alan adı ve hosting ücretleri müşteri tarafından karşılanır.)
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#templates" class="bg-slate-900 text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-slate-800 shadow-lg active:scale-95 transition-all text-center">
+            Şablonları Keşfet
+          </a>
+          <a href="https://wa.me/905427756734?text=Merhaba,%20web%20sitesi%20teklifi%20almak%20istiyorum." target="_blank" class="bg-emerald-500 text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-emerald-600 shadow-lg shadow-emerald-50 active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.019-5.101-2.871-6.957C16.611 1.996 14.14 1.07 11.516 1.07c-5.44 0-9.866 4.415-9.869 9.851-.001 1.778.475 3.51 1.374 5.042L2.038 22l6.109-1.603c1.52.83 3.111 1.266 4.5 1.266zM17.51 16.3c-.277-.139-1.64-.809-1.895-.9-.256-.092-.443-.139-.629.139-.186.278-.722.9-.885 1.082-.163.186-.329.21-.605.071-.276-.139-1.168-.43-2.226-1.374-.823-.733-1.378-1.639-1.54-1.917-.163-.277-.017-.427.121-.565.125-.124.277-.324.416-.486.139-.162.186-.278.278-.463.092-.186.046-.349-.023-.487-.069-.139-.629-1.514-.862-2.074-.227-.546-.477-.473-.654-.482-.169-.008-.363-.01-.557-.01-.194 0-.51.073-.778.364-.268.291-1.02.997-1.02 2.431s1.042 2.82 1.187 3.016c.145.196 2.052 3.134 4.971 4.39.694.299 1.237.478 1.661.612.698.222 1.334.191 1.838.116.56-.083 1.64-.67 1.871-1.319.23-.647.23-1.203.161-1.319-.069-.115-.256-.185-.533-.324z"/>
+            </svg>
+            WhatsApp'tan Görüşelim
+          </a>
+        </div>
+      </section>
+
+      <!-- TEMPLATES SECTION -->
+      <section id="templates" class="scroll-mt-20 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+          <div>
+            <h2 class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">HAZIR ŞABLONLARIM</h2>
+            <p class="text-2xl md:text-3xl font-bold font-display text-slate-900">Modern ve Mobil Uyumlu Tasarımlar</p>
+          </div>
+          
+          <!-- Category Tabs -->
+          <div class="flex gap-2 flex-wrap shrink-0">
+            <button onclick="filterTemplates('all', this)" class="filter-tab text-xs px-4 py-2 bg-slate-900 text-white border border-slate-900 rounded-lg font-bold transition-all active:scale-95">
+              Tümü
+            </button>
+            <button onclick="filterTemplates('1-sayfa', this)" class="filter-tab text-xs px-4 py-2 bg-white text-slate-600 border border-slate-200 rounded-lg font-bold transition-all active:scale-95 hover:bg-slate-50">
+              1 Sayfa (₺3.990)
+            </button>
+            <button onclick="filterTemplates('5-sayfa', this)" class="filter-tab text-xs px-4 py-2 bg-white text-slate-600 border border-slate-200 rounded-lg font-bold transition-all active:scale-95 hover:bg-slate-50">
+              5 Sayfa (₺7.990)
+            </button>
+            <button onclick="filterTemplates('10-sayfa', this)" class="filter-tab text-xs px-4 py-2 bg-white text-slate-600 border border-slate-200 rounded-lg font-bold transition-all active:scale-95 hover:bg-slate-50">
+              10+ Sayfa (₺13.990)
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Templates Grid -->
+        <div id="tmplGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- PROCESS / HOW IT WORKS -->
+      <section id="how-it-works" class="scroll-mt-20 bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-sm">
+        <div class="max-w-xl mb-12">
+          <h2 class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">KOLAY VE HIZLI</h2>
+          <p class="text-2xl md:text-3xl font-bold font-display text-slate-900">Süreç Nasıl İşler?</p>
+          <p class="text-slate-500 text-xs md:text-sm mt-2 leading-relaxed">Sitenizi sıfırdan kurmak hiç bu kadar zahmetsiz olmamıştı. Sadece 3 basit adımla arkanıza yaslanın.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="relative space-y-4">
+            <div class="w-10 h-10 bg-indigo-50 text-indigo-600 border border-indigo-100 rounded-xl flex items-center justify-center font-display font-bold text-lg shadow-sm">
+              1
+            </div>
+            <h3 class="font-bold text-slate-800 text-base">Şablonunu Seç</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              İş kolunuza veya beğeninize en uygun şablonu yukarıdaki listeden seçin. "Bunu İstiyorum" butonuna tıklayarak formu otomatik hazırlayın.
+            </p>
+          </div>
+          <div class="relative space-y-4">
+            <div class="w-10 h-10 bg-indigo-50 text-indigo-600 border border-indigo-100 rounded-xl flex items-center justify-center font-display font-bold text-lg shadow-sm">
+              2
+            </div>
+            <h3 class="font-bold text-slate-800 text-base">İçeriklerini Gönder</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Logonuz, iletişim bilgileriniz, renk tercihleriniz ve sitede yazmasını istediğiniz yazıları bana WhatsApp veya E-posta üzerinden iletin.
+            </p>
+          </div>
+          <div class="relative space-y-4">
+            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-xl flex items-center justify-center font-display font-bold text-lg shadow-sm">
+              3
+            </div>
+            <h3 class="font-bold text-slate-800 text-base">Anahtar Teslim Yayın</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Satın aldığınız alan adı (domain) ve hosting ayarlarını ben yapayım. Sitenizi en kısa sürede, kusursuz bir şekilde yayına alalım.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES SECTION -->
+      <section id="packages" class="scroll-mt-20 space-y-8">
+        <div>
+          <h2 class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">ŞEFFAF FİYATLAR</h2>
+          <p class="text-2xl md:text-3xl font-bold font-display text-slate-900">Uygun Fiyatlı Paketler</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Package 1 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm flex flex-col justify-between custom-card-hover">
+            <div>
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="font-bold text-slate-800 text-lg">1 Sayfa (₺3.990)</h3>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">BÜTÇE DOSTU</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-6">Hızlı tanıtım, temiz arayüz ve direkt WhatsApp yönlendirmesi arayan esnaflar için.</p>
+              
+              <div class="mb-6">
+                <span class="text-3xl font-bold font-display text-slate-900">₺3.990</span>
+                <span class="text-xs text-slate-400 block mt-1">Özelleştirme & Kurulum Bedeli</span>
+              </div>
+
+              <ul class="text-xs space-y-3 text-slate-600 border-t border-slate-100 pt-6">
+                <li class="flex items-center gap-2">✓ Şablon Özelleştirme</li>
+                <li class="flex items-center gap-2">✓ Alan Adı & Hosting Bağlantısı</li>
+                <li class="flex items-center gap-2">✓ Mobil & Tablet Tam Uyumlu</li>
+                <li class="flex items-center gap-2">✓ WhatsApp & Telefon Hızlı Linki</li>
+                <li class="flex items-center gap-2">✓ 1 Ay Teknik Destek Garantisi</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-lg mt-8 block text-center transition-colors">
+              Paketi Seç ve İlerle
+            </a>
+          </div>
+
+          <!-- Package 2 -->
+          <div class="bg-white border-2 border-indigo-600 rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 bg-indigo-600 text-white text-[10px] px-4 py-1.5 font-bold rounded-bl-xl tracking-wider">
+              POPÜLER
+            </div>
+            <div>
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="font-bold text-slate-800 text-lg">5 Sayfa (₺7.990)</h3>
+                <span class="text-xs font-bold text-white bg-indigo-600 px-3 py-1 rounded-full">TAM ÇÖZÜM</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-6">Hizmetlerinizi, vizyonunuzu ve makalelerinizi profesyonelce sunabileceğiniz kurumsal paket.</p>
+              
+              <div class="mb-6">
+                <span class="text-3xl font-bold font-display text-slate-900">₺7.990</span>
+                <span class="text-xs text-slate-400 block mt-1">Özelleştirme & Kurulum Bedeli</span>
+              </div>
+
+              <ul class="text-xs space-y-3 text-slate-600 border-t border-slate-100 pt-6">
+                <li class="flex items-center gap-2">✓ Şablon Özelleştirme</li>
+                <li class="flex items-center gap-2">✓ Alan Adı & Hosting Bağlantısı</li>
+                <li class="flex items-center gap-2">✓ 5 Detaylı Sayfa (Hizmetler, Galeri, Blog vb.)</li>
+                <li class="flex items-center gap-2">✓ SEO Optimizasyonu ve Google Maps Kaydı</li>
+                <li class="flex items-center gap-2">✓ Gelişmiş İletişim / Teklif Alma Formu</li>
+                <li class="flex items-center gap-2">✓ 3 Ay Teknik Destek Garantisi</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-lg mt-8 block text-center shadow-lg shadow-indigo-100 transition-all">
+              Kurumsal Başlat
+            </a>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm flex flex-col justify-between custom-card-hover">
+            <div>
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="font-bold text-slate-800 text-lg">10+ Sayfa (₺13.990)</h3>
+                <span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">KAPSAMLI</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-6">Genişletilmiş içerik bölümleri, çoklu dil hazırlığı veya detaylı katalog ihtiyacı olan büyük projeler için.</p>
+              
+              <div class="mb-6">
+                <span class="text-3xl font-bold font-display text-slate-900">₺13.990</span>
+                <span class="text-xs text-slate-400 block mt-1">İhtiyacınıza göre şekillenir</span>
+              </div>
+
+              <ul class="text-xs space-y-3 text-slate-600 border-t border-slate-100 pt-6">
+                <li class="flex items-center gap-2">✓ Özel Şablon Özelleştirme & Tasarım</li>
+                <li class="flex items-center gap-2">✓ Alan Adı & Hosting Bağlantısı</li>
+                <li class="flex items-center gap-2">✓ 10+ Sayfa Sınırı ve Kategori Yapısı</li>
+                <li class="flex items-center gap-2">✓ Google Analytics & Arama Konsolu Kurulumu</li>
+                <li class="flex items-center gap-2">✓ Detaylı Statik İçerik Yapılandırması</li>
+                <li class="flex items-center gap-2">✓ 6 Ay Teknik Destek ve Yedekleme</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-lg mt-8 block text-center transition-colors">
+              Proje Detayı İlet
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Clarification Notice -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center max-w-2xl mx-auto mt-6">
+          <p class="text-xs text-slate-500 leading-relaxed">
+            ⚠️ <strong>Önemli Bilgilendirme:</strong> Alan adı (domain) ve hosting satın alım ücretleri müşteri tarafından karşılanır. Beğendiğiniz alan adının tescili, hosting altyapısının seçilmesi ve teknik kurulum/bağlantı süreçleri ücretsiz olarak tarafımdan yapılarak site anahtar teslim teslim edilir.
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-sm max-w-5xl mx-auto">
+          
+          <!-- Contact Left Column -->
+          <div class="lg:col-span-2 space-y-6">
+            <div>
+              <span class="text-indigo-600 text-xs font-bold uppercase tracking-wider block mb-2">Hemen Başlayalım</span>
+              <h2 class="text-3xl font-bold font-display text-slate-900">Teklif Alın</h2>
+              <p class="text-slate-500 text-xs md:text-sm mt-3 leading-relaxed">
+                Beğendiğiniz şablonu ve paketi belirtin, sizin için en hızlı teklifi hazırlayıp en kısa sürede dönüş sağlayayım.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-4">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-indigo-50 border border-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-sm shrink-0">
+                  📍
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">Lokasyon</h4>
+                  <p class="text-slate-500 text-xs">İstanbul, Türkiye</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-indigo-50 border border-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-sm shrink-0">
+                  ✉️
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">E-posta</h4>
+                  <a href="mailto:muhammedeminkarkin@gmail.com" class="text-slate-500 hover:text-indigo-600 transition text-xs">muhammedeminkarkin@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-emerald-50 border border-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 text-sm shrink-0">
+                  💬
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">WhatsApp</h4>
+                  <a href="https://wa.me/905427756734?text=Merhaba,%20web%20sitesi%20teklifi%20almak%20istiyorum." target="_blank" class="text-emerald-600 font-bold hover:underline text-xs">0542 775 67 34</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-indigo-50 border border-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-sm shrink-0">
+                  🟢
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">Çalışma Durumu</h4>
+                  <p class="text-slate-500 text-xs">Yeni siparişler için müsait</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Right Column Form -->
+          <div class="lg:col-span-3">
+            <form id="cForm" class="space-y-4">
+              <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl mb-2 flex gap-3 items-start">
+                <span class="text-xl shrink-0">💬</span>
+                <p class="text-xs text-emerald-800 leading-relaxed">
+                  <strong>Hızlı WhatsApp Teklifi:</strong> Form doldurma zahmetine son! Alttaki seçeneklerden ilgilendiğiniz paket ve şablonu belirleyerek anında doğrudan WhatsApp üzerinden detaylı görüşmeyi başlatabilirsiniz.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">İlgilendiğiniz Paket</label>
+                  <select id="fpkg" class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-600 focus:bg-white px-4 py-3 rounded-xl text-xs outline-none transition text-slate-600 font-medium">
+                    <option>1 Sayfa (₺3.990)</option>
+                    <option selected>5 Sayfa (₺7.990)</option>
+                    <option>10+ Sayfa (₺13.990)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Seçtiğiniz Şablon</label>
+                  <select id="ftmpl" class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-600 focus:bg-white px-4 py-3 rounded-xl text-xs outline-none transition text-slate-600 font-medium">
+                    <option>Prestige (5 Sayfa — Kurumsal)</option>
+                    <option>Lezzet (5 Sayfa — Restoran / Kafe)</option>
+                    <option>Muayene (5 Sayfa — Klinik / Sağlık)</option>
+                    <option>Usta (1 Sayfa — Esnaf / Tamirci)</option>
+                    <option>Modern (1 Sayfa — Ajans / Portfolyo / Tanıtım)</option>
+                    <option>Nova Pro (10+ Sayfa — E-Ticaret / Kurumsal Portal)</option>
+                    <option>Şablonsuz Özel İstek</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Varsa Notlarınız / İstekleriniz (İsteğe Bağlı)</label>
+                <textarea id="fnote" class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-600 focus:bg-white px-4 py-3 rounded-xl text-xs outline-none transition h-28 resize-none" placeholder="İşletmeniz hakkında kısa detaylar, renk tercihleri, özel sayfa istekleri vb..."></textarea>
+              </div>
+
+              <button id="formSubmitBtn" type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs py-3.5 rounded-xl shadow-lg shadow-emerald-50 transition-all active:scale-95 flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.019-5.101-2.871-6.957C16.611 1.996 14.14 1.07 11.516 1.07c-5.44 0-9.866 4.415-9.869 9.851-.001 1.778.475 3.51 1.374 5.042L2.038 22l6.109-1.603c1.52.83 3.111 1.266 4.5 1.266zM17.51 16.3c-.277-.139-1.64-.809-1.895-.9-.256-.092-.443-.139-.629.139-.186.278-.722.9-.885 1.082-.163.186-.329.21-.605.071-.276-.139-1.168-.43-2.226-1.374-.823-.733-1.378-1.639-1.54-1.917-.163-.277-.017-.427.121-.565.125-.124.277-.324.416-.486.139-.162.186-.278.278-.463.092-.186.046-.349-.023-.487-.069-.139-.629-1.514-.862-2.074-.227-.546-.477-.473-.654-.482-.169-.008-.363-.01-.557-.01-.194 0-.51.073-.778.364-.268.291-1.02.997-1.02 2.431s1.042 2.82 1.187 3.016c.145.196 2.052 3.134 4.971 4.39.694.299 1.237.478 1.661.612.698.222 1.334.191 1.838.116.56-.083 1.64-.67 1.871-1.319.23-.647.23-1.203.161-1.319-.069-.115-.256-.185-.533-.324z"/>
+                </svg>
+                WhatsApp ile Teklifi Al & Sohbeti Başlat →
+              </button>
+            </form>
+
+            <!-- Beautiful Success Message -->
+            <div id="successMsg" class="hidden bg-emerald-50 text-emerald-800 p-8 rounded-2xl border border-emerald-100 text-center space-y-4">
+              <span class="block text-3xl">🎉</span>
+              <h3 class="font-bold text-slate-800 text-sm">WhatsApp'a Yönlendiriliyorsunuz!</h3>
+              <p class="text-xs text-emerald-600 leading-relaxed max-w-sm mx-auto">
+                Talebiniz başarıyla oluşturuldu. WhatsApp üzerinden ön mesajınızı göndererek anında doğrudan detayları görüşmeye başlayabilirsiniz.
+              </p>
+              <button onclick="resetContactForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">
+                Seçimleri Sıfırla
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between bg-white text-xs text-slate-500 mt-24">
+      <div>© 2026 devbymu. Tüm hakları saklıdır.</div>
+      <div class="flex flex-col md:flex-row items-center gap-4 mt-4 md:mt-0">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+          Yeni Proje Alımı Açık
+        </span>
+        <a href="https://wa.me/905427756734?text=Merhaba,%20web%20sitesi%20teklifi%20almak%20istiyorum." target="_blank" class="font-bold text-indigo-600 hover:text-indigo-700">
+          WhatsApp İletişim
+        </a>
+      </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/905427756734?text=Merhaba,%20web%20sitesi%20teklifi%20almak%20istiyorum." target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-95 group" aria-label="WhatsApp İletişim">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.019-5.101-2.871-6.957C16.611 1.996 14.14 1.07 11.516 1.07c-5.44 0-9.866 4.415-9.869 9.851-.001 1.778.475 3.51 1.374 5.042L2.038 22l6.109-1.603c1.52.83 3.111 1.266 4.5 1.266zM17.51 16.3c-.277-.139-1.64-.809-1.895-.9-.256-.092-.443-.139-.629.139-.186.278-.722.9-.885 1.082-.163.186-.329.21-.605.071-.276-.139-1.168-.43-2.226-1.374-.823-.733-1.378-1.639-1.54-1.917-.163-.277-.017-.427.121-.565.125-.124.277-.324.416-.486.139-.162.186-.278.278-.463.092-.186.046-.349-.023-.487-.069-.139-.629-1.514-.862-2.074-.227-.546-.477-.473-.654-.482-.169-.008-.363-.01-.557-.01-.194 0-.51.073-.778.364-.268.291-1.02.997-1.02 2.431s1.042 2.82 1.187 3.016c.145.196 2.052 3.134 4.971 4.39.694.299 1.237.478 1.661.612.698.222 1.334.191 1.838.116.56-.083 1.64-.67 1.871-1.319.23-.647.23-1.203.161-1.319-.069-.115-.256-.185-.533-.324z"/>
+      </svg>
+      <span class="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-out text-xs font-bold whitespace-nowrap">WhatsApp Destek</span>
+    </a>
+
+    <!-- App Logic Script -->
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
