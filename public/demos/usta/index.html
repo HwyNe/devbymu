@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasan Usta — Profesyonel Ev & Ofis Tadilat Çözümleri</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-amber-50/20 text-slate-800 font-sans selection:bg-amber-500 selection:text-white antialiased">
+
+  <!-- PHONE STICKY ACTION BAR FOR MOBILE -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-slate-200 p-3 flex gap-3 shadow-2xl">
+    <a href="tel:+905550000000" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold text-center py-3 rounded-xl flex items-center justify-center gap-2 transition">
+      <span>📞</span> Hemen Ara
+    </a>
+    <a href="https://wa.me/905550000000?text=Merhaba%20Hasan%20Usta,%20tadilat%20teklifi%20almak%20istiyorum." target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center py-3 rounded-xl flex items-center justify-center gap-2 transition">
+      <span>💬</span> WhatsApp Yaz
+    </a>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-amber-600 rounded-lg flex items-center justify-center text-white font-black text-lg">H</div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">HASAN USTA<span class="text-amber-600">.</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#services" class="hover:text-amber-600 transition">Hizmetler</a>
+        <a href="#portfolio" class="hover:text-amber-600 transition">Yapılan İşler</a>
+        <a href="#prices" class="hover:text-amber-600 transition">Fiyat Rehberi</a>
+        <a href="#contact" class="hover:text-amber-600 transition">İletişim</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+905550000000" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-full text-xs font-bold transition">
+          📞 0555 000 0000
+        </a>
+        <a href="#contact" class="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-full text-xs font-bold transition">
+          Teklif Talebi
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="bg-white border-b border-slate-100 py-16 md:py-24 px-6 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block">🛠️ Güvenilir & Kaliteli El İşçiliği</span>
+        <h1 class="font-black text-4xl md:text-5xl tracking-tight leading-none text-slate-900">
+          Evinizdeki Tüm Tadilat ve <br><span class="text-amber-600">Tamirat İşleri</span> Emin Ellerde!
+        </h1>
+        <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-xl">
+          Su tesisatından alçı boyaya, mobilya montajından elektrik arızalarına kadar tüm ev ve ofis tadilat işlerinizi profesyonelce, temiz çalışarak ve söz verdiğimiz zamanda tamamlıyoruz.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="#contact" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-100 transition text-center">Tadilat Fiyatı Al</a>
+          <a href="https://wa.me/905550000000" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-8 py-4 rounded-xl shadow-lg shadow-emerald-50 transition text-center flex items-center justify-center gap-2">
+            <span>💬</span> WhatsApp'tan Fotoğraf Gönder
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 relative">
+        <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-amber-700 rounded-2xl blur opacity-25"></div>
+        <div class="relative bg-white p-2 rounded-2xl shadow-xl">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=600" alt="Tadilat Çalışması" class="rounded-xl w-full h-80 object-cover">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-amber-600 text-xs font-bold tracking-wider uppercase">NELER YAPIYORUZ?</span>
+      <h2 class="font-black text-3xl text-slate-900 mt-2">Hizmet Alanlarımız</h2>
+      <p class="text-slate-500 text-sm mt-3">Tüm ev içi onarım ve montaj işlerinde titiz ve temiz usta işçiliği sağlıyoruz.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <span class="text-3xl block mb-4">🚰</span>
+        <h3 class="font-bold text-slate-900 text-base mb-2">Su Tesisatı</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Musluk tamiri, batarya değişimi, su kaçak tespiti, pimaş açma ve genel gider tıkanıklıkları çözümü.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <span class="text-3xl block mb-4">🎨</span>
+        <h3 class="font-bold text-slate-900 text-base mb-2">Alçı & Boya</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Duvar çatlak tamirleri, alçı çekme, saten boya, duvar kağıdı uygulamaları ve dekoratif boyama.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <span class="text-3xl block mb-4">🔧</span>
+        <h3 class="font-bold text-slate-900 text-base mb-2">Mobilya Montaj</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">IKEA, Bauhaus vb. demonte mobilya kurulumları, kapı kolu değişimi ve menteşe onarımları.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <span class="text-3xl block mb-4">💡</span>
+        <h3 class="font-bold text-slate-900 text-base mb-2">Elektrik Onarım</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Avize montajı, priz ve anahtar değişimi, şalter arızaları ve kablolama yenileme işlemleri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / GALLERY SECTION -->
+  <section id="portfolio" class="bg-slate-100 py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-amber-600 text-xs font-bold tracking-wider uppercase">İŞLERİMİZ</span>
+        <h2 class="font-black text-3xl text-slate-900 mt-2">Son Yapılan Tadilatlar</h2>
+        <p class="text-slate-500 text-sm mt-3">İşlerimizin kalitesini ve temizliğini yaptığımız projeler üzerinden inceleyebilirsiniz.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=500" alt="Mutfak Tezgah" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-1 rounded-md">MUTFAK TADİLATI</span>
+            <h4 class="font-bold text-slate-800 text-sm mt-2">Mutfak Evye & Batarya Yenileme</h4>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
+          <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=80&w=500" alt="Boya Badana" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-1 rounded-md">DEKORASYON</span>
+            <h4 class="font-bold text-slate-800 text-sm mt-2">Saten Boya & Duvar Çatlak Onarımı</h4>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=500" alt="Banyo Tesisat" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-1 rounded-md">BANYO TESİSAT</span>
+            <h4 class="font-bold text-slate-800 text-sm mt-2">Duşakabin Montajı & Gider Açma</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE ESTIMATOR SECTION -->
+  <section id="prices" class="py-20 px-6 max-w-4xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-amber-600 text-xs font-bold tracking-wider uppercase">FİYAT REHBERİ</span>
+      <h2 class="font-black text-3xl text-slate-900 mt-2">Başlangıç Fiyat Tarifeleri</h2>
+      <p class="text-slate-500 text-sm mt-3">Tüm fiyatlarımız malzeme hariç el işçiliği için başlangıç maliyetleridir.</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
+      <div class="flex justify-between items-center py-3 border-b border-slate-100">
+        <div>
+          <span class="block font-bold text-slate-800 text-sm">Musluk / Batarya Değişimi</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Eski bataryanın sökülmesi ve yenisinin montajı</span>
+        </div>
+        <span class="font-extrabold text-amber-600 text-sm">₺500'den başlayan</span>
+      </div>
+
+      <div class="flex justify-between items-center py-3 border-b border-slate-100">
+        <div>
+          <span class="block font-bold text-slate-800 text-sm">Oda Boyama (Metrekareye göre)</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Alçı tamirleri ve 2 kat saten rulo boyama</span>
+        </div>
+        <span class="font-extrabold text-amber-600 text-sm">₺1.500'den başlayan</span>
+      </div>
+
+      <div class="flex justify-between items-center py-3 border-b border-slate-100">
+        <div>
+          <span class="block font-bold text-slate-800 text-sm">Avize / Aydınlatma Montajı</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Tavan bağlantısı, klemens ve kablo ayarları</span>
+        </div>
+        <span class="font-extrabold text-amber-600 text-sm">₺400'den başlayan</span>
+      </div>
+
+      <div class="flex justify-between items-center py-3">
+        <div>
+          <span class="block font-bold text-slate-800 text-sm">Demonte Gardırop Kurulumu</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Geniş kapaklı veya sürgülü dolap şablon kurulumu</span>
+        </div>
+        <span class="font-extrabold text-amber-600 text-sm">₺1.200'den başlayan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM SECTION -->
+  <section id="contact" class="py-20 px-6 bg-amber-50/40 border-t border-slate-200">
+    <div class="max-w-xl mx-auto bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+      <div class="text-center mb-8">
+        <span class="text-3xl">📝</span>
+        <h3 class="font-black text-2xl text-slate-900 mt-2">Hızlı Teklif Formu</h3>
+        <p class="text-slate-500 text-xs mt-2">Yapılacak işi kısaca anlatın, size en uygun fiyat teklifini hazırlayıp döneyim.</p>
+      </div>
+
+      <form id="usta-form" onsubmit="handleUstaSubmit(e)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Adınız Soyadınız *</label>
+          <input required type="text" id="u-name" class="w-full bg-slate-50 border border-slate-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition" placeholder="Ahmet Kaya">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Telefon Numaranız *</label>
+          <input required type="tel" id="u-phone" class="w-full bg-slate-50 border border-slate-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition" placeholder="0555 123 4567">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Yapılacak İş / Tesisat Detayı *</label>
+          <textarea required id="u-notes" class="w-full bg-slate-50 border border-slate-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition h-28 resize-none" placeholder="Örnek: Banyo musluğumuz su sızdırıyor, ayrıca oturma odasına avize takılacak..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm py-3.5 rounded-xl shadow transition">Fiyat Teklifi İste →</button>
+      </form>
+
+      <!-- Success message -->
+      <div id="usta-success" class="hidden text-center py-6 space-y-3">
+        <span class="text-4xl block">💪</span>
+        <h4 class="font-bold text-slate-900 text-lg">Talebiniz Alındı!</h4>
+        <p class="text-slate-500 text-xs leading-relaxed">
+          Mesajınız Hasan Usta'ya başarıyla ulaştı. Telefon numaranız üzerinden çok kısa bir süre içerisinde aranıp detaylı fiyat teklifi alacaksınız.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-500 text-xs py-8 px-6 text-center border-t border-slate-800">
+    <p class="text-slate-400 font-bold mb-2">Hasan Usta — Ev & Ofis Tadilatı</p>
+    <p class="mb-4">Ankara ve çevre ilçelerde profesyonel tesisat, boya ve onarım hizmetleri.</p>
+    <p>© 2026 Hasan Usta. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script>
+    function handleUstaSubmit(e) {
+      if(e) e.preventDefault();
+      document.getElementById('usta-form').classList.add('hidden');
+      document.getElementById('usta-success').classList.remove('hidden');
+    }
+
+    // Attach event directly
+    document.getElementById('usta-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      handleUstaSubmit();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lezzet Restoran — Hakiki Kebap & Dünya Mutfağı</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-active { background-color: #D97706; color: white; border-color: #D97706; }
+    .nav-active { color: #D97706; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans selection:bg-amber-600 selection:text-white">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm z-50 border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" onclick="showSection('home')" class="flex items-center gap-1 group">
+        <span class="font-serif font-bold text-2xl tracking-wide text-amber-900 group-hover:text-amber-700 transition-colors">LEZZET<span class="text-amber-600">.</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8 font-medium text-stone-600">
+        <button onclick="showSection('home')" class="nav-link py-1 hover:text-amber-600 transition" id="btn-home">Ana Sayfa</button>
+        <button onclick="showSection('menu')" class="nav-link py-1 hover:text-amber-600 transition" id="btn-menu">Menü</button>
+        <button onclick="showSection('gallery')" class="nav-link py-1 hover:text-amber-600 transition" id="btn-gallery">Galeri</button>
+        <button onclick="showSection('booking')" class="nav-link py-1 hover:text-amber-600 transition" id="btn-booking">Rezervasyon</button>
+        <button onclick="showSection('contact')" class="nav-link py-1 hover:text-amber-600 transition" id="btn-contact">İletişim</button>
+      </div>
+
+      <!-- Quick Action -->
+      <div class="hidden md:block">
+        <button onclick="showSection('booking')" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition">
+          Masa Rezerve Et
+        </button>
+      </div>
+
+      <!-- Mobile Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-stone-600">
+        <svg id="menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        <svg id="menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-white border-t border-stone-100 py-4 px-6 space-y-3 shadow-lg">
+      <button onclick="showSection('home')" class="block w-full text-left py-2 font-medium text-stone-700 hover:text-amber-600 border-b border-stone-50">Ana Sayfa</button>
+      <button onclick="showSection('menu')" class="block w-full text-left py-2 font-medium text-stone-700 hover:text-amber-600 border-b border-stone-50">Menü</button>
+      <button onclick="showSection('gallery')" class="block w-full text-left py-2 font-medium text-stone-700 hover:text-amber-600 border-b border-stone-50">Galeri</button>
+      <button onclick="showSection('booking')" class="block w-full text-left py-2 font-medium text-stone-700 hover:text-amber-600 border-b border-stone-50">Rezervasyon</button>
+      <button onclick="showSection('contact')" class="block w-full text-left py-2 font-medium text-stone-700 hover:text-amber-600">İletişim</button>
+      <button onclick="showSection('booking')" class="w-full bg-amber-600 text-white font-semibold text-center py-2.5 rounded-full mt-2 block">Masa Rezerve Et</button>
+    </div>
+  </nav>
+
+  <!-- SECTIONS -->
+
+  <!-- 1. HOME -->
+  <section id="sec-home" class="page-section">
+    <!-- Hero Banner -->
+    <div class="relative bg-stone-900 text-white py-28 md:py-36 px-6 overflow-hidden bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://picsum.photos/seed/lezzethero/1200/800');">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <span class="font-serif italic text-amber-400 text-lg md:text-xl block mb-3">Geleneksel Tarifler, Modern Dokunuşlar</span>
+        <h1 class="font-serif font-bold text-4xl md:text-7xl leading-tight mb-6">
+          Anadolu'nun Eşsiz Lezzetleri Sofranızda
+        </h1>
+        <p class="text-stone-300 text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+          Usta şeflerimizin özenle seçtiği malzemeler, odun ateşinde pişen özel kebaplar ve taze mezelerimizle lezzet dolu bir yolculuk sunuyoruz.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button onclick="showSection('menu')" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-md hover:shadow-lg transition w-full sm:w-auto">Menümüzü İnceleyin</button>
+          <button onclick="showSection('booking')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-3.5 rounded-full transition w-full sm:w-auto">Masa Rezervasyonu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick highlights -->
+    <div class="max-w-7xl mx-auto px-6 py-20">
+      <div class="grid md:grid-cols-3 gap-12 text-center">
+        <div class="space-y-4">
+          <div class="w-16 h-16 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto text-2xl">🥩</div>
+          <h3 class="font-serif font-bold text-xl text-stone-900">Doğal & Helal Et</h3>
+          <p class="text-stone-500 text-sm leading-relaxed">Etlerimiz özel çiftliklerden taze olarak tedarik edilir, dinlendirildikten sonra marine edilip pişirilir.</p>
+        </div>
+        <div class="space-y-4">
+          <div class="w-16 h-16 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto text-2xl">🔥</div>
+          <h3 class="font-serif font-bold text-xl text-stone-900">Odun Ateşinde Pişirim</h3>
+          <p class="text-stone-500 text-sm leading-relaxed">Kebaplarımız ve döküm porsiyonlarımız gerçek meşe odunu közünde, geleneksel yöntemlerle pişirilir.</p>
+        </div>
+        <div class="space-y-4">
+          <div class="w-16 h-16 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto text-2xl">🥗</div>
+          <h3 class="font-serif font-bold text-xl text-stone-900">Günlük Taze Mezeler</h3>
+          <p class="text-stone-500 text-sm leading-relaxed">Soğuk sıkım zeytinyağı ve taze baharatlarla her sabah hazırlanan 20'den fazla meze seçeneği.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promotion Section -->
+    <div class="bg-stone-100 py-20 px-6">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <img src="https://picsum.photos/seed/lezzetchef/600/400" alt="Lezzet Şef" class="rounded-2xl w-full object-cover h-[350px] shadow-md">
+        <div class="space-y-6">
+          <span class="text-amber-600 font-semibold text-xs tracking-widest uppercase">Biz Kimiz?</span>
+          <h2 class="font-serif font-bold text-3xl md:text-4xl text-stone-900">Çeyrek Asırlık Mutfak Serüveni</h2>
+          <p class="text-stone-600 text-sm leading-relaxed">
+            1998 yılından bu yana kalitemizden ödün vermeden çalışıyoruz. Aile tariflerimizi modern gastronomi ilkeleri ile harmanlayarak, her gelen misafirimize kendisini özel hissettiren bir ziyafet sunuyoruz.
+          </p>
+          <p class="text-stone-600 text-sm leading-relaxed">
+            Restoranımızda sadece karnınızı doyurmazsınız; sevdiklerinizle unutulmaz sohbetler eder ve keyifli anlar biriktirirsiniz. Rezervasyon yaptırarak yerinizi hemen ayırtabilirsiniz.
+          </p>
+          <button onclick="showSection('booking')" class="bg-amber-900 hover:bg-amber-800 text-white text-xs font-bold px-6 py-3 rounded-full tracking-wider uppercase transition">Rezervasyon Yap →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MENU -->
+  <section id="sec-menu" class="page-section hidden max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-amber-600 font-semibold text-xs tracking-widest uppercase">Menümüz</span>
+      <h2 class="font-serif font-bold text-3xl md:text-4xl text-stone-900 mt-2">Özel Tarifler Kataloğu</h2>
+      <p class="text-stone-500 text-sm mt-4">Usta şeflerimizin elinden çıkan, damağınızda unutulmaz izler bırakacak özel lezzetler.</p>
+    </div>
+
+    <!-- Menu Filters -->
+    <div class="flex justify-center gap-3 flex-wrap mb-12">
+      <button onclick="filterMenu('kebap', this)" class="menu-tab border border-stone-200 hover:border-amber-600 px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase text-stone-600 transition tab-active">Kebaplar & Etler</button>
+      <button onclick="filterMenu('meze', this)" class="menu-tab border border-stone-200 hover:border-amber-600 px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase text-stone-600 transition">Meze & Başlangıçlar</button>
+      <button onclick="filterMenu('tatli', this)" class="menu-tab border border-stone-200 hover:border-amber-600 px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase text-stone-600 transition">Tatlılar</button>
+      <button onclick="filterMenu('icecek', this)" class="menu-tab border border-stone-200 hover:border-amber-600 px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase text-stone-600 transition">İçecekler</button>
+    </div>
+
+    <!-- Menu Items Grid -->
+    <div id="menu-container" class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <!-- Dynamic list in JS -->
+    </div>
+  </section>
+
+  <!-- 3. GALLERY -->
+  <section id="sec-gallery" class="page-section hidden max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-amber-600 font-semibold text-xs tracking-widest uppercase">Galeri</span>
+      <h2 class="font-serif font-bold text-3xl md:text-4xl text-stone-900 mt-2">Sıcak Bir Atmosfer</h2>
+      <p class="text-stone-500 text-sm mt-4">Salonumuz, bahçemiz ve özel kutlama köşelerimizden en özel kareler.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt1/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt2/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt3/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt4/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt5/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+      <div class="overflow-hidden rounded-2xl aspect-square"><img src="https://picsum.photos/seed/lzt6/500/500" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition duration-300"></div>
+    </div>
+  </section>
+
+  <!-- 4. BOOKING -->
+  <section id="sec-booking" class="page-section hidden max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-amber-600 font-semibold text-xs tracking-widest uppercase">Rezervasyon</span>
+      <h2 class="font-serif font-bold text-3xl md:text-4xl text-stone-900 mt-2">Masanızı Hemen Ayırtın</h2>
+      <p class="text-stone-500 text-sm mt-4">Sevdiklerinizle beklemek zorunda kalmadan, harika bir konumda yerinizi almak için formu eksiksiz doldurun.</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto bg-white border border-stone-100 p-8 md:p-10 rounded-3xl shadow-md">
+      <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Adınız Soyadınız *</label>
+            <input required type="text" class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition" placeholder="Mehmet Kaya">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Telefon Numarası *</label>
+            <input required type="tel" class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition" placeholder="0555 987 6543">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Tarih *</label>
+            <input required type="date" class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-xs outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Saat *</label>
+            <select required class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition text-stone-600">
+              <option>12:00</option>
+              <option>13:30</option>
+              <option>15:00</option>
+              <option>17:30</option>
+              <option selected>19:00</option>
+              <option>20:30</option>
+              <option>22:00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Kişi Sayısı *</label>
+            <select required class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition text-stone-600">
+              <option>1 Kişi</option>
+              <option selected>2 Kişi</option>
+              <option>3 Kişi</option>
+              <option>4 Kişi</option>
+              <option>5-6 Kişi</option>
+              <option>7-10 Kişi</option>
+              <option>10+ (Grup)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Bölüm Tercihi</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="border border-stone-200 p-2.5 rounded-xl text-xs text-center font-medium block cursor-pointer hover:border-amber-600"><input type="radio" name="area" value="Bahçe" checked class="mr-1"> Bahçe</label>
+            <label class="border border-stone-200 p-2.5 rounded-xl text-xs text-center font-medium block cursor-pointer hover:border-amber-600"><input type="radio" name="area" value="Sigara İçilmeyen Salon" class="mr-1"> İç Salon</label>
+            <label class="border border-stone-200 p-2.5 rounded-xl text-xs text-center font-medium block cursor-pointer hover:border-amber-600"><input type="radio" name="area" value="Vip Köşe" class="mr-1"> VIP Köşe</label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Özel İstekler / Not</label>
+          <textarea class="w-full bg-stone-50 border border-stone-200 focus:border-amber-600 focus:bg-white px-4 py-2.5 rounded-xl text-sm outline-none transition h-24 resize-none" placeholder="Doğum günü sürprizi, mama sandalyesi, çocuk alanı vb. özel notlar..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm py-3.5 rounded-xl shadow transition">Rezervasyonu Kaydet</button>
+      </form>
+
+      <!-- Booking success message -->
+      <div id="booking-success" class="hidden bg-stone-900 text-white p-8 rounded-3xl text-center space-y-4">
+        <div class="text-3xl">🍗🍷</div>
+        <h3 class="font-serif font-bold text-xl text-amber-400">Rezervasyon Talebiniz Onaylandı!</h3>
+        <p class="text-stone-300 text-xs leading-relaxed max-w-sm mx-auto">
+          Masanız başarıyla rezerve edilmiştir. Rezervasyon detayları belirttiğiniz cep telefonu numarasına SMS olarak iletilmiştir. Hoş geldiniz!
+        </p>
+        <button onclick="resetBookingForm()" class="bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-amber-700 transition">Yeni Rezervasyon Yap</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="sec-contact" class="page-section hidden max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-amber-600 font-semibold text-xs tracking-widest uppercase">İletişim</span>
+      <h2 class="font-serif font-bold text-3xl md:text-4xl text-stone-900 mt-2">Bize Ulaşın & Konumumuz</h2>
+      <p class="text-stone-500 text-sm mt-4">Kafamız, restoranımız ve lezzetlerimiz hakkında her türlü sorularınız için çekinmeden yazabilirsiniz.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto items-center">
+      <div class="space-y-6">
+        <h3 class="font-serif font-bold text-2xl text-stone-900">Lezzet Restoran Ankara</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">Tunalı Hilmi Caddesi, No: 122/A, Çankaya, Ankara</p>
+        
+        <div class="space-y-3 text-sm text-stone-600">
+          <div>📞 <strong>Rezervasyon Hattı:</strong> +90 (312) 444 0909</div>
+          <div>✉️ <strong>E-posta:</strong> tunali@lezzetrestoran.com</div>
+          <div>🕐 <strong>Açılış Saatleri:</strong> Her gün 10:00 — 23:30</div>
+        </div>
+
+        <div class="p-4 bg-amber-50 rounded-2xl border border-amber-100 flex items-start gap-3">
+          <span class="text-lg">🚗</span>
+          <span class="text-xs text-amber-950 font-medium leading-relaxed">Ücretsiz vale hizmetimiz mevcuttur. Kapalı otoparkımızda aracınızı güvenle dinlendirebilirsiniz.</span>
+        </div>
+      </div>
+
+      <div class="bg-stone-200 h-64 rounded-2xl shadow-inner relative overflow-hidden flex items-center justify-center">
+        <!-- Static Map Placeholder with high fidelity -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://picsum.photos/seed/lezzetmap/600/400'); opacity: 0.85;"></div>
+        <div class="absolute inset-0 bg-stone-900/10"></div>
+        <div class="relative bg-white/95 backdrop-blur shadow-md px-6 py-4 rounded-xl text-center z-10 max-w-xs">
+          <span class="block font-bold text-stone-900 text-sm mb-1">📍 Yol Tarifi Al</span>
+          <span class="block text-[11px] text-stone-500 mb-3">Tunalı Hilmi Caddesi Çankaya / Ankara</span>
+          <a href="https://maps.google.com" target="_blank" class="bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-full inline-block">Google Haritalarda Aç</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-900 text-stone-500 text-sm py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <span class="font-serif font-bold text-xl text-white">LEZZET<span class="text-amber-500">.</span></span>
+      <div class="flex flex-wrap justify-center gap-6 text-xs">
+        <button onclick="showSection('home')" class="hover:text-amber-500 transition">Ana Sayfa</button>
+        <button onclick="showSection('menu')" class="hover:text-amber-500 transition">Menü</button>
+        <button onclick="showSection('gallery')" class="hover:text-amber-500 transition">Galeri</button>
+        <button onclick="showSection('booking')" class="hover:text-amber-500 transition">Rezervasyon</button>
+        <button onclick="showSection('contact')" class="hover:text-amber-500 transition">İletişim</button>
+      </div>
+      <div class="text-xs text-stone-600">
+        © 2026 Lezzet Restoran. Tüm hakları saklıdır.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MENU LIST & CONTROL DATA -->
+  <script>
+    const menuItems = {
+      kebap: [
+        { name: 'Özel Adana Kebap', price: '₺390', desc: 'Zırhla çekilmiş kuzu eti, közlenmiş biber, domates ve lavaş ile.' },
+        { name: 'Közde Kuzu Şiş', price: '₺460', desc: 'Süt kuzu butundan marine edilmiş etler, sumaklı soğan ve pide eşliğinde.' },
+        { name: 'Lezzet Sarma Beyti', price: '₺490', desc: 'Lavaş içinde beyti, özel domates sosu, közlenmiş patlıcan ve tereyağı.' },
+        { name: 'Kozalak Kebap', price: '₺420', desc: 'Çıtır yufka tabanında, yoğurt ve tereyağlı kıyma sosu ile servis edilir.' }
+      ],
+      meze: [
+        { name: 'Hatay Usulü Humus', price: '₺160', desc: 'Sıcak tereyağlı, çam fıstığı kaplamalı ev yapımı tahinli humus.' },
+        { name: 'Köz Patlıcan Şakşuka', price: '₺150', desc: 'Fırınlanmış patlıcan, süzme yoğurt, sarımsak ve sızma zeytinyağı.' },
+        { name: 'Acılı Ezme (Gaziantep)', price: '₺140', desc: 'İnce kıyım domates, nane, nar ekşisi, pul biber ve taze soğan ile.' },
+        { name: 'Ege Usulü Haydari', price: '₺140', desc: 'Süzme yoğurt, kuru nane, dereotu ve hakiki zeytinyağı.' }
+      ],
+      tatli: [
+        { name: 'Antep Fıstıklı Künefe', price: '₺220', desc: 'Közde pişen çıtır kadayıf, özel künefe peyniri ve Maraş dondurması.' },
+        { name: 'Fırın Sütlaç (Hamsiköy)', price: '₺160', desc: 'Doğal manda sütünden, taş fırında karamelleşmiş taze fındıklı sütlaç.' },
+        { name: 'Cevizli Ev Baklavası', price: '₺190', desc: 'İncecik açılmış el yapımı 40 kat baklava hamuru, şerbetli çıtır porsiyon.' }
+      ],
+      icecek: [
+        { name: 'Yayık Köpüklü Ayran', price: '₺65', desc: 'Özel güveç yayıkta hazırlanan soğuk tuzlu hakiki yoğurt ayranı.' },
+        { name: 'Şalgam Suyu (Adana)', price: '₺70', desc: 'Tamamen doğal fermente edilmiş acılı veya acısız Adana usulü şalgam.' },
+        { name: 'Ev Yapımı Limonata', price: '₺95', desc: 'Taze nane yaprakları ve limon dilimleri ile soğuk pres serinletici.' }
+      ]
+    };
+
+    function filterMenu(category, tabBtn) {
+      document.querySelectorAll('.menu-tab').forEach(btn => {
+        btn.classList.remove('tab-active');
+      });
+      tabBtn.classList.add('tab-active');
+
+      const items = menuItems[category] || [];
+      const container = document.getElementById('menu-container');
+
+      container.innerHTML = items.map(item => `
+        <div class="bg-white p-6 rounded-2xl border border-stone-100 flex justify-between gap-4 items-start shadow-sm">
+          <div>
+            <h4 class="font-serif font-bold text-lg text-stone-900">${item.name}</h4>
+            <p class="text-stone-500 text-xs mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+          <span class="font-bold text-amber-700 text-sm shrink-0">${item.price}</span>
+        </div>
+      `).join('');
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      document.getElementById('sec-' + id).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('nav-active');
+      });
+      const activeBtn = document.getElementById('btn-' + id);
+      if (activeBtn) activeBtn.classList.add('nav-active');
+
+      document.getElementById('mobile-drawer').classList.add('hidden');
+      document.getElementById('menu-open').classList.remove('hidden');
+      document.getElementById('menu-close').classList.add('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-drawer');
+      const open = document.getElementById('menu-open');
+      const close = document.getElementById('menu-close');
+
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        open.classList.add('hidden');
+        close.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        open.classList.remove('hidden');
+        close.classList.add('hidden');
+      }
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-success').classList.add('hidden');
+    }
+
+    // Initialize with home active and kebap menu items loaded
+    document.getElementById('btn-home').classList.add('nav-active');
+    filterMenu('kebap', document.querySelectorAll('.menu-tab')[0]);
+  </script>
+</body>
+</html>
