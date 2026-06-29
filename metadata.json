@@ -1,0 +1,6 @@
+{
+  "name": "devbymu",
+  "description": "Profesyonel web tasarım ve hazır şablon ajansı. Müşteriler şablon seçer, teklif alır ve yayına başlar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
